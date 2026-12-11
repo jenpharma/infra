@@ -102,7 +102,7 @@ print("    1. EKS cluster name         - from Terraform outputs or AWS console")
 print("    2. AWS region               - where your cluster is running")
 print("    3. VPC ID                   - VPC where the cluster lives (auto-fetched if blank)")
 print("    4. ALB controller role ARN  - IAM role ARN for the ALB controller")
-print("       (arn:aws:iam::<account-id>:role/<project>-<env>-alb-controller-role)")
+print("       (arn:aws:iam::640584914236:role/<project>-<env>-alb-controller-role)")
 print()
 
 CLUSTER_NAME        = prompt("CLUSTER_NAME",        "EKS cluster name",
@@ -110,8 +110,8 @@ CLUSTER_NAME        = prompt("CLUSTER_NAME",        "EKS cluster name",
 AWS_REGION          = prompt("AWS_REGION",          "AWS region where the cluster is deployed",
                              "us-east-1", "us-east-1")
 ALB_CONTROLLER_ROLE = prompt("ALB_CONTROLLER_ROLE", "IAM role ARN for the AWS Load Balancer Controller",
-                             "arn:aws:iam::<aws-account-id>:role/pharma-dev-alb-controller-role",
-                             "arn:aws:iam::873135413040:role/pharma-dev-alb-controller-role")
+                             "arn:aws:iam::640584914236:role/pharma-dev-alb-controller-role",
+                             "arn:aws:iam::640584914236:role/pharma-dev-alb-controller-role")
 
 default_gitops = os.path.join(DEFAULT_PROJECT_ROOT, "gitops")
 GITOPS_PATH         = prompt("GITOPS_PATH",         "Local path to your gitops repo",
@@ -200,7 +200,7 @@ alb_cmd = [
     "--set", "serviceAccount.create=true",
     "--set", "serviceAccount.name=aws-load-balancer-controller",
     "--set", f"serviceAccount.annotations.eks\\.amazonaws\\.com/role-arn={ALB_CONTROLLER_ROLE}",
-    "--wait", "--timeout", "5m",
+    "--wait", "--timeout", "10m"
 ]
 
 if os.path.isfile(ALB_VALUES_FILE):
