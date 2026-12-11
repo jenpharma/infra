@@ -48,8 +48,10 @@ data "aws_iam_policy_document" "github_actions_assume_role" {
       values = [
         "repo:${var.github_org}/frontend:ref:refs/heads/main",
         "repo:${var.github_org}/frontend:ref:refs/heads/develop",
+        "repo:${var.github_org}/frontend:ref:refs/heads/release/*",
         "repo:${var.github_org}/backend:ref:refs/heads/main",
         "repo:${var.github_org}/backend:ref:refs/heads/develop",
+        "repo:${var.github_org}/backend:ref:refs/heads/release/*",
       ]
     }
   }
